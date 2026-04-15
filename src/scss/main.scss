@@ -1,0 +1,22 @@
+@use './base/fonts';
+@use './base/reset';
+@use './abstracts/variables' as *;
+@use './abstracts/mixins' as *;
+
+:root {
+  color: $color-text;
+}
+
+body {
+  font-family: $font-family-base;
+  min-width: $breakpoint-mobile;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
