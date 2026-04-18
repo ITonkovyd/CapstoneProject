@@ -2,6 +2,8 @@
 @use './base/reset';
 @use './abstracts/variables' as *;
 @use './abstracts/mixins' as *;
+@use './components/modal';
+@use './layouts/header';
 
 :root {
   color: $color-text;
@@ -13,10 +15,15 @@ body {
   min-height: 100vh;
 }
 
-a {
-  text-decoration: none;
+.separator {
+  border-bottom: 1px solid rgba($color-separator, 0.2);
+  margin: 24px 0 16px;
+ 
+  @include media-tablet {
+    margin: 32px 0 24px;
+  }
 
-  &:hover {
-    text-decoration: underline;
+  @include media-desktop {
+    margin: 50px 0 30px;
   }
 }

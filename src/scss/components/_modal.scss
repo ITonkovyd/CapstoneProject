@@ -1,0 +1,206 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+
+  @include media-tablet {
+    padding: 24px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba($color-text, 0.45);
+  }
+
+  &__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 420px);
+    padding: 60px 70px 40px;
+    background-color: $color-white-text;
+    box-shadow: 0 18px 45px rgba($color-text, 0.18);
+
+    @include media-tablet {
+      padding: 32px;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: rgba($color-text, 0.7);
+    font-size: 18px;
+    line-height: 1;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+      background-color: rgba($color-accent, 0.08);
+      outline: none;
+    }
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-size: 28px;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__form {
+    display: grid;
+    gap: 30px;
+  }
+
+  &__field {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: $color-text;
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid rgba($color-accent, 0.45);
+
+      &:focus {
+        border-color: $color-accent;
+        outline: none;
+      }
+
+      &[aria-invalid="true"] {
+        border-color: $error-color;
+      }
+    }
+
+    &--options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+    }
+
+    &--remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        border: 2px solid $color-separator;
+        border-radius: 0;
+        appearance: none;
+        background-color: transparent;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+
+        &:checked {
+          border-color: $color-accent;
+          background-color: $color-accent;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3.5 8.5 6.5 11.5 12.5 5.5'/%3E%3C/svg%3E");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: 10px 10px;
+        }
+
+        &:focus-visible {
+          outline: none;
+          border-color: $color-accent;
+        }
+      }
+    }
+
+    &--forgot-password {
+      color: $color-accent;
+      font-weight: 700;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+        outline: none;
+      }
+    }
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__input-wrap {
+    position: relative;
+  }
+
+  &__password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: #727174;
+    transform: translateY(-50%);
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+      outline: none;
+    }
+  }
+
+  &__password-toggle-icon {
+    fill: currentColor;
+  }
+
+  &__error {
+    min-height: 16px;
+    font-size: 12px;
+    color: $error-color;
+  }
+
+  &__submit {
+    min-height: 48px;
+    background-color: $color-accent;
+    color: $color-white-text;
+    padding: 13px;
+    font-weight: 700;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba($color-accent, 0.9);
+      transform: translateY(-1px);
+      outline: none;
+    }
+  }
+}
+
+body.modal-open {
+  overflow: hidden;
+}
