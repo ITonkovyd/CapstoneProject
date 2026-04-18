@@ -4,15 +4,37 @@
 @use './abstracts/mixins' as *;
 @use './components/modal';
 @use './layouts/header';
+@use './layouts/footer';
 
 :root {
   color: $color-text;
 }
 
 body {
-  font-family: $font-family-base;
+  font-family: $font-family-Montserrat;
+  display: flex;
+  flex-direction: column;
   min-width: $breakpoint-mobile;
   min-height: 100vh;
+}
+
+.page-content {
+  flex: 1 0 auto;
+}
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 16px;
+
+  @include media-tablet {
+    padding: 0 24px;
+  }
+
+  @include media-desktop {
+    padding: 0 32px;
+  }
 }
 
 .separator {

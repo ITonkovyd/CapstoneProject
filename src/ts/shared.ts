@@ -9,8 +9,6 @@ export function mountLayout(): void {
   document.documentElement.lang = "en";
 
   const headerTarget = document.querySelector<HTMLElement>("#site-header");
-  const footerTarget = document.querySelector<HTMLElement>("#site-footer");
-
   if (headerTarget) {
     headerTarget.innerHTML = headerHtml + modalHtml;
 
@@ -203,7 +201,16 @@ export function mountLayout(): void {
     });
   }
 
+  const footerTarget = document.querySelector<HTMLElement>("#site-footer");
+
   if (footerTarget) {
     footerTarget.innerHTML = footerHtml;
+
+    const currentYearTarget =
+      footerTarget.querySelector<HTMLElement>("[data-current-year]");
+
+    if (currentYearTarget) {
+      currentYearTarget.textContent = String(new Date().getFullYear());
+    }
   }
 }
