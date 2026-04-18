@@ -1,3 +1,3 @@
-import { mountLayout } from './shared';
+import { mountLayout } from "./shared";
 
 mountLayout();

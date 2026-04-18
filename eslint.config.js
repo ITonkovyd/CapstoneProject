@@ -21,7 +21,7 @@ export default tseslint.config(
       },
     },
     rules: {
-      quotes: ['error', 'single'],
+      quotes: ['error', 'double'],
     },
   },
 );
