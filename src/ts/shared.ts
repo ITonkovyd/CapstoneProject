@@ -1,5 +1,6 @@
 import "../scss/main.scss";
 import brandCaseImageUrl from "../assets/icons/brand-case-image.png";
+import homeHtml from "../html/home.html?raw";
 import footerHtml from "../partials/footer.html?raw";
 import headerHtml from "../partials/header.html?raw";
 import modalHtml from "../partials/modal.html?raw";
@@ -96,6 +97,7 @@ export function mountLayout(): void {
   }
 
   const currentPath = normalizePath(window.location.pathname);
+  const currentPage = document.body.dataset.page;
   const activeLinks = document.querySelectorAll<HTMLAnchorElement>(
     ".site-nav a, .mobile-menu a",
   );
@@ -116,6 +118,13 @@ export function mountLayout(): void {
       link.classList.add("is-active");
     }
   });
+
+  const pageContentTarget =
+    document.querySelector<HTMLElement>("#page-content");
+
+  if (pageContentTarget && currentPage === "home") {
+    pageContentTarget.innerHTML = homeHtml;
+  }
 
 
   const modalForm = document.querySelector<HTMLFormElement>(".modal__form");

@@ -5,6 +5,7 @@ const fromRoot = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineConfig({
   root: "src",
+  publicDir: "../public",
   build: {
     outDir: "../dist",
     emptyOutDir: true,

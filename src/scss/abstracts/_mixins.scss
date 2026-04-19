@@ -8,6 +8,12 @@
   gap: $gap;
 }
 
+@mixin media-mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
 @mixin media-tablet {
   @media (min-width: $breakpoint-tablet) {
     @content;
