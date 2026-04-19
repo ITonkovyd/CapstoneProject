@@ -1,6 +1,18 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
+header {
+  margin-bottom: 16px;
+
+  @include media-tablet {
+    margin-bottom: 20px;
+  }
+
+  @include media-desktop {
+    margin-bottom: 24px;
+  }
+}
+
 .hoverable:hover,
 .hoverable:focus {
   cursor: pointer;
