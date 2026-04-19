@@ -4,6 +4,11 @@ import homeHtml from "../html/home.html?raw";
 import footerHtml from "../partials/footer.html?raw";
 import headerHtml from "../partials/header.html?raw";
 import modalHtml from "../partials/modal.html?raw";
+import {
+  addProductToCart,
+  getProductDetailsUrl,
+  syncCartCounter,
+} from "./helpers/shop";
 import { validateEmail } from "./helpers/validations";
 
 export function mountLayout(): void {
@@ -20,6 +25,7 @@ export function mountLayout(): void {
   const headerTarget = document.querySelector<HTMLElement>("#site-header");
   if (headerTarget) {
     headerTarget.innerHTML = headerHtml + modalHtml;
+    syncCartCounter();
 
     const headerBrandLogo = headerTarget.querySelector<HTMLImageElement>(
       ".header__logo__image",
@@ -242,4 +248,83 @@ export function mountLayout(): void {
       currentYearTarget.textContent = String(new Date().getFullYear());
     }
   }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+
+    if (!target) {
+      return;
+    }
+
+    const productActionButton = target.closest<HTMLElement>("[data-product-action]");
+
+    if (productActionButton) {
+      event.stopPropagation();
+
+      const productId = productActionButton.dataset.productId;
+      const productAction = productActionButton.dataset.productAction;
+
+      if (!productId) {
+        return;
+      }
+
+      if (productAction === "add-to-cart") {
+        addProductToCart(productId);
+        syncCartCounter();
+        return;
+      }
+
+      if (productAction === "view-product") {
+        window.location.href = getProductDetailsUrl(productId);
+      }
+
+      return;
+    }
+
+    const productLinkCard = target.closest<HTMLElement>("[data-product-link]");
+
+    if (!productLinkCard) {
+      return;
+    }
+
+    const productId = productLinkCard.dataset.productId;
+
+    if (!productId) {
+      return;
+    }
+
+    window.location.href = getProductDetailsUrl(productId);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+
+    const target = event.target as HTMLElement | null;
+
+    if (
+      target?.closest(
+        "button, a, input, select, textarea, [data-product-action]",
+      )
+    ) {
+      return;
+    }
+
+    const productLinkCard = target?.closest<HTMLElement>("[data-product-link]");
+
+    if (!productLinkCard) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const productId = productLinkCard.dataset.productId;
+
+    if (!productId) {
+      return;
+    }
+
+    window.location.href = getProductDetailsUrl(productId);
+  });
 }
