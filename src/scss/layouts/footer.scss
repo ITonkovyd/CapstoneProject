@@ -2,7 +2,7 @@
 @use '../abstracts/mixins' as *;
 
 .footer {
-  font-family: $font-family-HelveticaNeue;
+  font-family: $font-family-helvetica;
   padding-bottom: 32px;
   font-size: 15px;
 
@@ -65,7 +65,7 @@
   }
 }
 
-.footer__benefit__list {
+.footer__benefit-list {
   display: grid;
   gap: 24px;
 
@@ -96,16 +96,16 @@
   }
 }
 
-.footer__benefit__icon {
+.footer__benefit-icon {
   width: 60px;
   height: 60px;
   flex: 0 0 60px;
 }
 
-.footer__benefit__description {
+.footer__benefit-description {
   display: block;
   color: $color-white-text;
-  font-family: $font-family-HelveticaNeue;
+  font-family: $font-family-helvetica;
 }
 
 .footer__relinks {
@@ -117,13 +117,11 @@
   }
 
   @include media-desktop {
-    grid-template-columns: minmax(0, 640px) minmax(0, 500px);
-    grid-template-rows: auto auto;
-    grid-template-areas:
-      'lists heading'
-      'shipping details';
-    column-gap: 0;
-    row-gap: 50px;
+    grid-template:
+      'lists heading' auto
+      'shipping details' auto
+      / minmax(0, 640px) minmax(0, 500px);
+    gap: 50px 0;
     align-items: start;
     justify-content: space-between;
     margin-bottom: 110px;
@@ -149,8 +147,7 @@
 
     @include media-tablet {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 32px;
-      row-gap: 0;
+      gap: 0 32px;
     }
 
     @include media-desktop {
@@ -210,7 +207,7 @@
     }
 
     &__description {
-      font-family: $font-family-HelveticaNeue;
+      font-family: $font-family-helvetica;
       font-weight: 400;
     }
   }
@@ -228,23 +225,19 @@
     display: contents;
   }
 
-  &__heading {
-    display: grid;
-    gap: 16px;
+
+  &__title {
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 700;
 
     @include media-tablet {
       gap: 18px;
     }
 
     @include media-desktop {
-      grid-area: heading;
-      align-content: start;
+      margin-bottom: 24px;
     }
-  }
-
-  &__title {
-    font-size: 15px;
-    font-weight: 700;
 
     a {
       &:hover,
@@ -261,15 +254,13 @@
 
     @include media-tablet {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 24px;
-      row-gap: 20px;
+      gap: 20px 24px;
     }
 
     @include media-desktop {
       grid-area: details;
       grid-template-columns: 1fr 1fr;
-      column-gap: 25px;
-      row-gap: 30px;
+      gap: 30px 25px;
       align-content: start;
     }
   }

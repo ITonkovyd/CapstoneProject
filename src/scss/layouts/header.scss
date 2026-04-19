@@ -44,6 +44,7 @@
 
     @include media-tablet {
       @include flex-center($gap: 24px);
+
       grid-column: auto;
       justify-content: flex-start;
     }
@@ -55,6 +56,7 @@
 
   &__individuals {
     @include flex-center($gap: 12px);
+
     justify-self: end;
 
     @include media-tablet {
@@ -128,12 +130,14 @@
 
   &__icon-button {
     @include flex-center;
+
     padding: 0;
     color: inherit;
   }
 
   &__logo {
     @include flex-center($gap: 10px);
+
     justify-self: start;
 
     @include media-tablet {
@@ -269,6 +273,7 @@
 
   &__socials {
     @include flex-center($gap: 20px);
+
     justify-content: flex-start;
   }
 }

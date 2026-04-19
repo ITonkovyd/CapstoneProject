@@ -8,6 +8,14 @@ import { validateEmail } from "./helpers/validations";
 export function mountLayout(): void {
   document.documentElement.lang = "en";
 
+  const normalizePath = (path: string): string => {
+    if (!path || path === "/") {
+      return "/";
+    }
+
+    return path.endsWith("/") ? path.slice(0, -1) : path;
+  };
+
   const headerTarget = document.querySelector<HTMLElement>("#site-header");
   if (headerTarget) {
     headerTarget.innerHTML = headerHtml + modalHtml;
@@ -87,14 +95,26 @@ export function mountLayout(): void {
     }
   }
 
-  const currentPath = window.location.pathname;
+  const currentPath = normalizePath(window.location.pathname);
   const activeLinks = document.querySelectorAll<HTMLAnchorElement>(
-    `.site-nav a[href="${currentPath}"], .mobile-menu a[href="${currentPath}"]`,
+    ".site-nav a, .mobile-menu a",
   );
 
   activeLinks.forEach((link) => {
-    link.setAttribute("aria-current", "page");
-    link.classList.add("is-active");
+    const href = link.getAttribute("href");
+
+    if (!href) {
+      return;
+    }
+
+    const normalizedHref = normalizePath(href);
+    const isHomeLink = normalizedHref === "/" && currentPath === "/index.html";
+    const isActive = normalizedHref === currentPath || isHomeLink;
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+      link.classList.add("is-active");
+    }
   });
 
 
