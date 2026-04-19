@@ -1,0 +1,126 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+@mixin hero-panel-copy($color) {
+  font-size: 15px;
+  color: $color;
+
+  @include media-tablet {
+    font-size: 16px;
+  }
+
+  @include media-desktop {
+    font-size: 17px;
+  }
+}
+
+@mixin hero-panel-title {
+  font-size: 26px;
+  font-weight: 700;
+
+  @include media-tablet {
+    font-size: 32px;
+  }
+
+  @include media-desktop {
+    font-size: 40px;
+  }
+}
+
+@mixin hero-panel-surface {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero {
+  padding: 72px 0 96px;
+  background-color: #e7e8e9;
+
+  @include media-tablet {
+    padding: 88px 0 120px;
+  }
+
+  @include media-desktop {
+    padding: 120px 0;
+  }
+}
+
+.hero__container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+
+  @include media-tablet {
+    gap: 34px;
+  }
+
+  @include media-desktop {
+    gap: 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.hero__info {
+  max-width: 540px;
+
+  @include media-desktop {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.hero__title {
+  margin-bottom: 14px;
+  font-size: 34px;
+  font-weight: 900;
+
+  @include media-tablet {
+    margin-bottom: 24px;
+    font-size: 42px;
+  }
+
+  @include media-desktop {
+    margin-bottom: 31px;
+    font-size: 50px;
+  }
+}
+
+.hero__description {
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: $color-dark-muted;
+
+  @include media-tablet {
+    margin-bottom: 26px;
+    font-size: 14px;
+  }
+
+  @include media-desktop {
+    margin-bottom: 30px;
+    font-size: 17px;
+  }
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  align-self: center;
+  object-fit: contain;
+
+  @include media-tablet {
+    max-width: 620px;
+  }
+
+  @include media-desktop {
+    flex: 1 1 0;
+    min-width: 0;
+    width: min(100%, 712px);
+    max-width: 712px;
+    justify-self: end;
+  }
+}

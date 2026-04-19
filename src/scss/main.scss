@@ -6,6 +6,7 @@
 @use './layouts/header';
 @use './layouts/footer';
 @use './pages/home';
+@use './pages/product-details';
 
 :root {
   color: $color-text;
@@ -60,9 +61,9 @@ body {
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: filter 0.3s ease;
 
   &:hover {
-    background-color: lighten($color-accent, 10%);
+    filter: brightness(110%);
   }
 }

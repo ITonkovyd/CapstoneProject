@@ -1,0 +1,91 @@
+import productsDataJson from "../../assets/data.json?raw";
+
+export type CartItem = {
+  id: string;
+  quantity: number;
+};
+
+type ProductDataResponse = {
+  data: Array<{
+    id: string;
+    name: string;
+    description?: string;
+    price: number;
+    imageUrl: string;
+    category?: string;
+    color?: string;
+    size?: string;
+    salesStatus?: boolean;
+    rating?: number;
+    popularity?: number;
+    blocks?: string[];
+  }>;
+};
+
+const CART_STORAGE_KEY = "best-shop-cart";
+
+export function getAllProducts(): ProductDataResponse["data"] {
+  const { data } = JSON.parse(productsDataJson) as ProductDataResponse;
+
+  return data;
+}
+
+export function getProductById(productId: string) {
+  return getAllProducts().find((product) => product.id === productId) ?? null;
+}
+
+export function getProductDetailsUrl(productId: string): string {
+  return `/html/product.html?id=${encodeURIComponent(productId)}`;
+}
+
+export function getCartItems(): CartItem[] {
+  try {
+    const rawCart = window.localStorage.getItem(CART_STORAGE_KEY);
+
+    if (!rawCart) {
+      return [];
+    }
+
+    const parsedCart = JSON.parse(rawCart) as CartItem[];
+
+    return Array.isArray(parsedCart) ? parsedCart : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCartItems(cartItems: CartItem[]): void {
+  window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+}
+
+export function addProductToCart(productId: string): CartItem[] {
+  const cartItems = getCartItems();
+  const existingCartItem = cartItems.find((item) => item.id === productId);
+
+  if (existingCartItem) {
+    existingCartItem.quantity += 1;
+  } else {
+    cartItems.push({
+      id: productId,
+      quantity: 1,
+    });
+  }
+
+  saveCartItems(cartItems);
+
+  return cartItems;
+}
+
+export function getCartItemsCount(cartItems: CartItem[] = getCartItems()): number {
+  return cartItems.reduce((total, item) => total + item.quantity, 0);
+}
+
+export function syncCartCounter(): void {
+  const cartCounterTargets = document.querySelectorAll<HTMLElement>("[data-cart-count]");
+  const cartItemsCount = getCartItemsCount();
+
+  cartCounterTargets.forEach((target) => {
+    target.textContent = String(cartItemsCount);
+    target.hidden = cartItemsCount === 0;
+  });
+}

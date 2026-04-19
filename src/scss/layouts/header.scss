@@ -147,6 +147,26 @@ header {
     color: inherit;
   }
 
+  &__cart-link {
+    position: relative;
+    display: inline-flex;
+  }
+
+  &__cart-count {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    color: $color-accent;
+    background-color: $color-white-text;
+    border: 2px solid $color-accent;
+  }
+
   &__logo {
     @include flex-center($gap: 10px);
 

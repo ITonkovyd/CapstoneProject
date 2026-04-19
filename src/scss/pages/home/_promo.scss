@@ -1,0 +1,144 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+@use "./hero" as *;
+
+.hero__promo {
+  display: flex;
+  flex-direction: column;
+  max-width: $container-max-width;
+  margin: -44px auto 0;
+  background-color: #fff;
+  box-shadow: 0 20px 80px 0 #c1c7d4b3;
+
+  @include media-tablet {
+    flex-direction: row;
+    margin-top: -72px;
+  }
+
+  @include media-desktop {
+    margin-top: -85px;
+  }
+}
+
+.hero__content {
+  @include hero-panel-surface;
+
+  width: 100%;
+  padding: 24px 20px;
+
+  @include media-tablet {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: 40px 32px;
+  }
+
+  @include media-desktop {
+    padding: 90px 90px 70px 70px;
+  }
+}
+
+.hero__manager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+
+  @include media-tablet {
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  @include media-desktop {
+    gap: 22px;
+    margin-bottom: 30px;
+  }
+
+  img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    overflow: hidden;
+  }
+
+  &-name {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: 20px;
+    font-weight: 700;
+
+    @include media-tablet {
+      margin-bottom: 7px;
+    }
+  }
+
+  &-title {
+    font-size: 17px;
+  }
+}
+
+.hero__promo {
+  &-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+
+    @include media-tablet {
+      gap: 24px;
+    }
+
+    @include media-desktop {
+      gap: 30px;
+    }
+  }
+
+  &-title {
+    @include hero-panel-title;
+  }
+
+  p {
+    @include hero-panel-copy($color-dark-muted);
+  }
+}
+
+.hero__offer {
+  @include hero-panel-surface;
+
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 240px;
+  padding: 24px;
+  background:
+    linear-gradient(rgb(0 0 0 / 45%), rgb(0 0 0 / 45%)),
+    url("/images/home/suitcases-main-banner.png") center / cover no-repeat;
+  color: $color-white-text;
+  text-align: left;
+
+  @include media-tablet {
+    flex: 0 0 50%;
+    max-width: 50%;
+    gap: 24px;
+    min-height: 360px;
+    padding: 40px;
+  }
+
+  @include media-desktop {
+    gap: 30px;
+    min-height: auto;
+    padding: 48px;
+    background-position: center;
+  }
+
+  &-title {
+    @include hero-panel-title;
+  }
+
+  p {
+    @include hero-panel-copy($color-white-text);
+  }
+}
