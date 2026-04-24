@@ -11,6 +11,7 @@ type ProductsDataResponse = {
 };
 
 type ProductSectionConfig = {
+  targetId: string;
   title: string;
   ctaLabel: string;
   buttonAction: "add-to-cart" | "view-product";
@@ -19,12 +20,14 @@ type ProductSectionConfig = {
 
 const PRODUCT_SECTION_CONFIGS: ProductSectionConfig[] = [
   {
+    targetId: "home-selected-products",
     title: "Selected Products",
     ctaLabel: "Add To Cart",
     buttonAction: "add-to-cart",
     limit: 4,
   },
   {
+    targetId: "home-new-products",
     title: "New Products Arrival",
     ctaLabel: "View Product",
     buttonAction: "view-product",
@@ -77,23 +80,28 @@ function parseProductsData(): ProductCardProps[] {
   return data;
 }
 
-function renderHomeProductSections(
+function mountProductSection(
   products: ProductCardProps[],
   subtitle: string,
-): string[] {
-  return PRODUCT_SECTION_CONFIGS.map((sectionConfig) =>
-    renderProductSection({
-      title: sectionConfig.title,
-      subtitle,
-      products: getProductsByBlock(
-        products,
-        sectionConfig.title,
-        sectionConfig.limit,
-      ),
-      ctaLabel: sectionConfig.ctaLabel,
-      buttonAction: sectionConfig.buttonAction,
-    }),
-  );
+  sectionConfig: ProductSectionConfig,
+): void {
+  const sectionTarget = document.getElementById(sectionConfig.targetId);
+
+  if (!sectionTarget) {
+    return;
+  }
+
+  sectionTarget.innerHTML = renderProductSection({
+    title: sectionConfig.title,
+    subtitle,
+    products: getProductsByBlock(
+      products,
+      sectionConfig.title,
+      sectionConfig.limit,
+    ),
+    ctaLabel: sectionConfig.ctaLabel,
+    buttonAction: sectionConfig.buttonAction,
+  });
 }
 
 function mountHomeSections(): void {
@@ -103,25 +111,24 @@ function mountHomeSections(): void {
 
   const pageContentTarget =
     document.querySelector<HTMLElement>("#page-content");
-  const dynamicSectionsTarget = pageContentTarget?.querySelector<HTMLElement>(
-    "[data-home-dynamic]",
-  );
+  const showcaseTarget = document.getElementById("home-showcase");
 
-  if (!dynamicSectionsTarget) {
+  if (!pageContentTarget || !showcaseTarget) {
     return;
   }
 
   const subtitle = "Duis vestibulum elit vel neque pharetra";
   const products = parseProductsData();
 
-  dynamicSectionsTarget.innerHTML = [
-    renderProductShowcaseScrollerSection({
-      title: "Travel suitcases",
-      subtitle,
-      products,
-    }),
-    ...renderHomeProductSections(products, subtitle),
-  ].join("");
+  showcaseTarget.innerHTML = renderProductShowcaseScrollerSection({
+    title: "Travel suitcases",
+    subtitle,
+    products,
+  });
+
+  PRODUCT_SECTION_CONFIGS.forEach((sectionConfig) => {
+    mountProductSection(products, subtitle, sectionConfig);
+  });
 }
 
 mountLayout();

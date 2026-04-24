@@ -16,7 +16,7 @@ body {
   font-family: $font-family-montserrat;
   display: flex;
   flex-direction: column;
-  min-width: $breakpoint-mobile;
+  min-width: 320px;
   min-height: 100vh;
 }
 
@@ -26,7 +26,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: $container-max-width;
+  max-width: $breakpoint-wide;
   margin: 0 auto;
   padding: 0 16px;
 

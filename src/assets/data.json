@@ -136,7 +136,7 @@
     "color": "blue",
     "size": "M",
     "salesStatus": true,
-    "rating": 4.0,
+    "rating": 4.5,
     "popularity": 75,
     "blocks": ["New Products Arrival"]
   },
@@ -280,4 +280,5 @@
     "popularity": 78,
     "blocks": []
   }
+]
 }

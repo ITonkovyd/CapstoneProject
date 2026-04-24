@@ -5,21 +5,23 @@ export type CartItem = {
   quantity: number;
 };
 
+export type Product = {
+  id: string;
+  name: string;
+  description?: string;
+  price: number;
+  imageUrl: string;
+  category?: string;
+  color?: string;
+  size?: string;
+  salesStatus?: boolean;
+  rating?: number;
+  popularity?: number;
+  blocks?: string[];
+};
+
 type ProductDataResponse = {
-  data: Array<{
-    id: string;
-    name: string;
-    description?: string;
-    price: number;
-    imageUrl: string;
-    category?: string;
-    color?: string;
-    size?: string;
-    salesStatus?: boolean;
-    rating?: number;
-    popularity?: number;
-    blocks?: string[];
-  }>;
+  data: Product[];
 };
 
 const CART_STORAGE_KEY = "best-shop-cart";
@@ -30,7 +32,7 @@ export function getAllProducts(): ProductDataResponse["data"] {
   return data;
 }
 
-export function getProductById(productId: string) {
+export function getProductById(productId: string): Product | null {
   return getAllProducts().find((product) => product.id === productId) ?? null;
 }
 
