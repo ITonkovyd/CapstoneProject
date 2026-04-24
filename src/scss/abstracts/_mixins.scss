@@ -9,7 +9,7 @@
 }
 
 @mixin media-mobile {
-  @media (max-width: $breakpoint-mobile) {
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
     @content;
   }
 }
@@ -22,6 +22,12 @@
 
 @mixin media-desktop {
   @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin media-wide {
+  @media (min-width: $breakpoint-wide) {
     @content;
   }
 }

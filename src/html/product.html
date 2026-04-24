@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Best Shop | Product</title>
+    <style>
+      body[data-page="product"]:not(.is-product-ready) {
+        opacity: 0;
+      }
+    </style>
+    <script type="module" src="/ts/product.ts"></script>
+  </head>
+  <body data-page="product">
+    <header id="site-header"></header>
+    <main id="page-content" class="page-content product-details">
+      <div class="container" data-product-details>
+        <div class="product-details__layout">
+          <div class="product-details__media">
+            <div class="product-details__main-image-wrap">
+              <img
+                class="product-details__image"
+                src="/images/catalog/suitcase-yellow.png"
+                alt="Product image"
+                data-product-image
+              />
+            </div>
+
+            <div class="product-details__thumbnails" data-product-thumbnails>
+              <button
+                class="product-details__thumbnail is-active"
+                type="button"
+                data-product-thumbnail
+                data-image-src="/images/catalog/suitcase-yellow.png"
+              >
+                <img
+                  src="/images/catalog/suitcase-yellow.png"
+                  alt="Product preview 1"
+                />
+              </button>
+              <button
+                class="product-details__thumbnail"
+                type="button"
+                data-product-thumbnail
+                data-image-src="/images/product/suitcase-small-card-1.png"
+              >
+                <img
+                  src="/images/product/suitcase-small-card-1.png"
+                  alt="Product preview 2"
+                />
+              </button>
+              <button
+                class="product-details__thumbnail"
+                type="button"
+                data-product-thumbnail
+                data-image-src="/images/product/yellow-open1.png"
+              >
+                <img
+                  src="/images/product/yellow-open1.png"
+                  alt="Product preview 3"
+                />
+              </button>
+              <button
+                class="product-details__thumbnail"
+                type="button"
+                data-product-thumbnail
+                data-image-src="/images/product/suitcase-small-4.png"
+              >
+                <img
+                  src="/images/product/suitcase-small-4.png"
+                  alt="Product preview 4"
+                />
+              </button>
+            </div>
+          </div>
+
+          <div class="product-details__content">
+            <div class="product-details__header">
+              <h1 class="product-details__title" data-product-title>
+                Global Explorer Max Comfort Suitcase Pro
+              </h1>
+
+              <div class="product-details__rating">
+                <div
+                  class="product-details__rating-stars"
+                  data-product-rating-stars
+                >
+                  <span
+                    class="product-details__star product-details__star--full"
+                    aria-hidden="true"
+                    >&#9733;</span
+                  >
+                  <span
+                    class="product-details__star product-details__star--full"
+                    aria-hidden="true"
+                    >&#9733;</span
+                  >
+                  <span
+                    class="product-details__star product-details__star--full"
+                    aria-hidden="true"
+                    >&#9733;</span
+                  >
+                  <span
+                    class="product-details__star product-details__star--full"
+                    aria-hidden="true"
+                    >&#9733;</span
+                  >
+                  <span
+                    class="product-details__star product-details__star--empty"
+                    aria-hidden="true"
+                    >&#9733;</span
+                  >
+                </div>
+                <span data-product-rating-text>4</span>
+                <span class="product-details__reviews" data-product-reviews
+                  >(1 Clients Review)</span
+                >
+              </div>
+
+              <p class="product-details__price" data-product-price>$250</p>
+            </div>
+
+            <div class="product-details__description" data-product-description>
+              <p>
+                Experience the ultimate in travel convenience with the Global
+                Explorer Max Comfort Suitcase Pro. This premium suitcase is
+                designed for the modern traveler.
+              </p>
+            </div>
+
+            <div class="product-details__selectors">
+              <label for="size" class="product-details__field">
+                <span class="product-details__field-label">Size</span>
+                <select
+                  id="size"
+                  class="product-details__select"
+                  data-product-size
+                >
+                  <option>Choose option</option>
+                </select>
+                <svg>
+                  <use href="#arrow"></use>
+                </svg>
+              </label>
+
+              <label for="color" class="product-details__field">
+                <span class="product-details__field-label">Color</span>
+                <select
+                  id="color"
+                  class="product-details__select"
+                  data-product-color
+                >
+                  <option>Choose option</option>
+                </select>
+                <svg>
+                  <use href="#arrow"></use>
+                </svg>
+              </label>
+
+              <label for="category" class="product-details__field">
+                <span class="product-details__field-label">Category</span>
+                <select
+                  id="category"
+                  class="product-details__select"
+                  data-product-category
+                >
+                  <option>Choose option</option>
+                </select>
+                <svg>
+                  <use href="#arrow"></use>
+                </svg>
+              </label>
+            </div>
+
+            <div class="product-details__actions">
+              <div
+                class="product-details__quantity"
+                aria-label="Quantity selector"
+              >
+                <button
+                  class="product-details__quantity-button"
+                  type="button"
+                  data-quantity-decrease
+                  aria-label="Decrease quantity"
+                >
+                  -
+                </button>
+                <span
+                  class="product-details__quantity-value"
+                  data-quantity-value
+                  >1</span
+                >
+                <button
+                  class="product-details__quantity-button"
+                  type="button"
+                  data-quantity-increase
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                class="button__primary product-details__button"
+                type="button"
+                data-add-product-to-cart
+              >
+                Add To Cart
+              </button>
+            </div>
+
+            <div
+              class="product-details__payments"
+              aria-label="Accepted payment methods"
+            >
+              <span class="product-details__payments-label">Payment:</span>
+              <span class="product-details__payment-method">
+                <svg>
+                  <use href="#visa-pay-logo"></use>
+                </svg>
+              </span>
+              <span class="product-details__payment-method">
+                <svg>
+                  <use href="#american-express-logo"></use>
+                </svg>
+              </span>
+              <span class="product-details__payment-method">
+                <svg>
+                  <use href="#master-card-logo"></use>
+                </svg>
+              </span>
+              <span class="product-details__payment-method">
+                <svg>
+                  <use href="#paypal-logo"></use>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-details__empty" data-product-empty hidden>
+          <h1 class="product-details__title">Product not found</h1>
+          <p class="product-details__description">
+            The requested product is unavailable or the link is invalid.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <section class="product-info">
+      <div class="container">
+        <div class="product-info__tabs" data-product-info>
+          <div class="product-info__tab-list" role="tablist" aria-label="Product information">
+            <button
+              class="product-info__tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="product-info-panel-details"
+              id="product-info-tab-details"
+              data-product-info-tab="details"
+            >
+              Details
+            </button>
+            <button
+              class="product-info__tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="product-info-panel-reviews"
+              id="product-info-tab-reviews"
+              data-product-info-tab="reviews"
+            >
+              Reviews
+            </button>
+            <button
+              class="product-info__tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="product-info-panel-shipping"
+              id="product-info-tab-shipping"
+              data-product-info-tab="shipping"
+            >
+              Shipping Policy
+            </button>
+          </div>
+          <div class="product-info__panels">
+            <div
+              class="product-info__panel"
+              id="product-info-panel-details"
+              role="tabpanel"
+              aria-labelledby="product-info-tab-details"
+              data-product-info-panel="details"
+            ></div>
+
+            <div
+              class="product-info__panel"
+              id="product-info-panel-reviews"
+              role="tabpanel"
+              aria-labelledby="product-info-tab-reviews"
+              data-product-info-panel="reviews"
+              hidden
+            ></div>
+
+            <div
+              class="product-info__panel"
+              id="product-info-panel-shipping"
+              role="tabpanel"
+              aria-labelledby="product-info-tab-shipping"
+              data-product-info-panel="shipping"
+              hidden
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-related" data-related-products></section>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>
+

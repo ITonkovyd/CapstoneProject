@@ -1,4 +1,7 @@
+@use "../abstracts/variables" as *;
 @use "./home/hero";
 @use "./home/promo";
+@use "./home/offer";
 @use "./home/showcase";
 @use "./home/products";
+@use "./home/customers";

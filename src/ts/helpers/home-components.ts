@@ -1,3 +1,5 @@
+import { getProductDetailsUrl } from "./shop";
+
 export type ProductCardProps = {
   id: string;
   name: string;
@@ -12,7 +14,7 @@ export type ProductCardProps = {
 
 export type SectionHeaderProps = {
   title: string;
-  subtitle: string;
+  subtitle?: string;
 };
 
 export type ShowcaseCardProps = {
@@ -50,7 +52,11 @@ function renderSectionHeader(props: SectionHeaderProps): string {
   return `
     <div class="home-section__heading">
       <h2 class="home-section__title">${escapeHtml(props.title)}</h2>
-      <p class="home-section__subtitle">${escapeHtml(props.subtitle)}</p>
+      ${
+        props.subtitle
+          ? `<p class="home-section__subtitle">${escapeHtml(props.subtitle)}</p>`
+          : ""
+      }
     </div>
   `;
 }
@@ -90,14 +96,14 @@ function renderShowcaseCard(card: ShowcaseCardProps): string {
 
 export function renderShowcaseSection(props: ShowcaseSectionProps): string {
   return `
-    <section class="home-section home-section--showcase" aria-label="${escapeHtml(props.title)}">
+    <div class="home-section home-section--showcase" aria-label="${escapeHtml(props.title)}">
       <div class="container">
         ${renderSectionHeader(props)}
         <div class="home-showcase__grid">
           ${props.cards.map(renderShowcaseCard).join("")}
         </div>
       </div>
-    </section>
+    </div>
   `;
 }
 
@@ -106,20 +112,33 @@ function renderProductCard(
   ctaLabel: string,
   buttonAction: ProductSectionProps["buttonAction"],
 ): string {
+  const productDetailsUrl = getProductDetailsUrl(product.id);
+
+  const productActionMarkup =
+    buttonAction === "view-product"
+      ? `
+        <a
+          class="product-card__button button__primary"
+          href="${productDetailsUrl}"
+        >${escapeHtml(ctaLabel)}</a>
+      `
+      : `
+        <button
+          class="product-card__button button__primary"
+          type="button"
+          data-product-action="${buttonAction}"
+          data-product-id="${product.id}"
+        >${escapeHtml(ctaLabel)}</button>
+      `;
+
   return `
-    <article
-      class="product-card"
-      data-product-id="${product.id}"
-      data-product-link
-      role="link"
-      tabindex="0"
-    >
-        ${
-          product.salesStatus
-            ? "<span class='product-card__badge'>Sale</span>"
-            : ""
-        }
-        <div class="product-card__image-wrap">
+    <article class="product-card" data-product-id="${product.id}">
+      ${
+        product.salesStatus
+          ? "<span class='product-card__badge'>Sale</span>"
+          : ""
+      }
+      <div class="product-card__image-wrap">
         <img
           class="product-card__image"
           src="${product.imageUrl}"
@@ -130,12 +149,7 @@ function renderProductCard(
       <div class="product-card__content">
         <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
         <p class="product-card__price">${formatPrice(product.price)}</p>
-        <button
-          class="product-card__button button__primary"
-          type="button"
-          data-product-action="${buttonAction}"
-          data-product-id="${product.id}"
-        >${escapeHtml(ctaLabel)}</button>
+        ${productActionMarkup}
       </div>
     </article>
   `;
@@ -143,7 +157,7 @@ function renderProductCard(
 
 export function renderProductSection(props: ProductSectionProps): string {
   return `
-    <section class="home-section home-section--products" aria-label="${escapeHtml(props.title)}">
+    <div class="home-section" aria-label="${escapeHtml(props.title)}">
       <div class="container">
         ${renderSectionHeader(props)}
         <div class="home-products__grid">
@@ -154,7 +168,7 @@ export function renderProductSection(props: ProductSectionProps): string {
             .join("")}
         </div>
       </div>
-    </section>
+    </div>
   `;
 }
 
@@ -164,23 +178,23 @@ function renderProductShowcaseCard(product: ProductCardProps): string {
     : (product.category ?? "");
 
   return `
-    <article
-      class="showcase-card"
-      data-product-id="${product.id}"
-      data-product-link
-      role="link"
-      tabindex="0"
-    >
-      <img
-        class="showcase-card__image"
-        src="${product.imageUrl}"
-        alt="${escapeHtml(product.name)}"
-        loading="lazy"
-      />
-      <div class="showcase-card__overlay">
-        <h3 class="showcase-card__title">${escapeHtml(product.name)}</h3>
-        <p class="showcase-card__description">${escapeHtml(showcaseDescription)}</p>
-      </div>
+    <article class="showcase-card">
+      <a
+        class="showcase-card__link"
+        href="${getProductDetailsUrl(product.id)}"
+        aria-label="View details for ${escapeHtml(product.name)}"
+      >
+        <img
+          class="showcase-card__image"
+          src="${product.imageUrl}"
+          alt="${escapeHtml(product.name)}"
+          loading="lazy"
+        />
+        <div class="showcase-card__overlay">
+          <h3 class="showcase-card__title">${escapeHtml(product.name)}</h3>
+          <p class="showcase-card__description">${escapeHtml(showcaseDescription)}</p>
+        </div>
+      </a>
     </article>
   `;
 }
@@ -189,13 +203,13 @@ export function renderProductShowcaseScrollerSection(
   props: ProductShowcaseScrollerSectionProps,
 ): string {
   return `
-    <section class="home-section home-section--showcase" aria-label="${escapeHtml(props.title)}">
+    <div class="home-section home-section--showcase" aria-label="${escapeHtml(props.title)}">
       <div class="container">
         ${renderSectionHeader(props)}
         <div class="home-showcase__scroller" tabindex="0">
           ${props.products.map(renderProductShowcaseCard).join("")}
         </div>
       </div>
-    </section>
+    </div>
   `;
 }

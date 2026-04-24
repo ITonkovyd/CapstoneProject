@@ -16,6 +16,7 @@ export default defineConfig({
         catalog: fromRoot("./src/html/catalog.html"),
         cart: fromRoot("./src/html/cart.html"),
         contact: fromRoot("./src/html/contact.html"),
+        product: fromRoot("./src/html/product.html"),
       },
     },
   },

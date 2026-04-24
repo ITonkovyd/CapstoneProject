@@ -21,7 +21,7 @@ header {
 }
 
 .header {
-  max-width: $container-max-width;
+  max-width: $breakpoint-wide;
   margin: 0 auto;
   padding: 24px 16px 0;
   position: relative;

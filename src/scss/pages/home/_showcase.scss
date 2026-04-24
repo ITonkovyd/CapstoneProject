@@ -3,7 +3,6 @@
 
 .home-section {
   padding: 56px 0 0;
-  background-color: #f7f7f7;
 
   @include media-tablet {
     padding: 88px 0 0;
@@ -28,7 +27,7 @@
 }
 
 .home-section__title {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-size: 28px;
   font-weight: 900;
 
@@ -122,6 +121,12 @@
     outline: 2px solid $color-accent;
     outline-offset: 4px;
   }
+}
+
+.showcase-card__link {
+  display: block;
+  height: 100%;
+  color: inherit;
 }
 
 .showcase-card__image {
