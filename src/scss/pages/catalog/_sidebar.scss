@@ -1,0 +1,59 @@
+@use "../../abstracts/variables" as *;
+
+.catalog-sidebar__title {
+  margin-bottom: 23px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.catalog-sidebar__list {
+  display: grid;
+  gap: 16px;
+}
+
+.catalog-set {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalog-set__image {
+  width: 87px;
+  height: 87px;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+.catalog-set__content {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.catalog-set__title {
+  overflow: hidden;
+  color: $color-dark-muted;
+  margin-bottom: 10px;
+}
+
+.catalog-set__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #f6b01e;
+  margin-bottom: 5px;
+
+  .rating-star {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.catalog-set__price {
+  color: $color-text;
+  font-size: 12px;
+}

@@ -1,0 +1,32 @@
+@use "../../abstracts/variables" as *;
+
+.catalog-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: rgb(0 0 0 / 45%);
+}
+
+.catalog-popup[hidden] {
+  display: none;
+}
+
+.catalog-popup__dialog {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 360px);
+  padding: 28px;
+  background-color: #fff;
+  text-align: center;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 18%);
+}
+
+.catalog-popup__button {
+  justify-self: center;
+  min-width: 120px;
+  padding: 12px 18px;
+  font-size: 14px;
+}

@@ -1,28 +1,5 @@
 import productsDataJson from "../../assets/data.json?raw";
-
-export type CartItem = {
-  id: string;
-  quantity: number;
-};
-
-export type Product = {
-  id: string;
-  name: string;
-  description?: string;
-  price: number;
-  imageUrl: string;
-  category?: string;
-  color?: string;
-  size?: string;
-  salesStatus?: boolean;
-  rating?: number;
-  popularity?: number;
-  blocks?: string[];
-};
-
-type ProductDataResponse = {
-  data: Product[];
-};
+import type { CartItem, Product, ProductDataResponse } from "../types";
 
 const CART_STORAGE_KEY = "best-shop-cart";
 

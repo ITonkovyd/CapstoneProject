@@ -1,0 +1,39 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.catalog {
+  padding: 28px 0 64px;
+
+  @include media-tablet {
+    padding-top: 36px;
+    padding-bottom: 80px;
+  }
+}
+
+.catalog__layout {
+  display: grid;
+  gap: 50px;
+
+  @include media-desktop {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+}
+
+.catalog__products {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.catalog__grid {
+  @include media-desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.catalog__empty {
+  color: $color-text-muted;
+  font-size: 18px;
+  text-align: center;
+}

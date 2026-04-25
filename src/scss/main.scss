@@ -6,6 +6,7 @@
 @use './layouts/header';
 @use './layouts/footer';
 @use './pages/home';
+@use './pages/catalog';
 @use './pages/product-details';
 
 :root {
@@ -52,7 +53,7 @@ body {
   }
 }
 
-.button__primary {
+.button--primary {
   display: inline-block;
   background-color: $color-accent;
   color: #fff;
@@ -65,5 +66,33 @@ body {
 
   &:hover {
     filter: brightness(110%);
+  }
+}
+
+.button--secondary {
+  display: inline-flex;
+  min-width: 105px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px solid $color-accent;
+  border-radius: 4px;
+  background-color: #fff;
+  color: $color-text;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  svg {
+    width: 10px;
+    height: 6px;
+    flex: 0 0 auto;
+  }
+
+  &:hover {
+    background-color: $color-accent;
+    color: #FFF;
   }
 }

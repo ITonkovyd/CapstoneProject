@@ -1,0 +1,84 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.catalog__toolbar {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.catalog__results {
+  color: $color-text-muted;
+  font-size: 13px;
+}
+
+.catalog__tools {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+
+  @include media-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  @include media-desktop {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 190px 230px;
+  }
+}
+
+.catalog__tools[hidden] {
+  display: none;
+}
+
+.catalog-search {
+  display: flex;
+  height: 50px;
+  border: 2px solid #e9e9ed;
+  background-color: #fff;
+}
+
+.catalog-search__input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0 14px;
+  color: $color-separator;
+  font: inherit;
+  outline: none;
+}
+
+.catalog-search__button {
+  width: 50px;
+  border: 0;
+  background: transparent;
+  color: $color-dark-muted;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.catalog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  & button {
+    width: 100%;
+
+    @include media-tablet {
+      width: auto;
+    }
+  }
+}
+
+.filters-form__button {
+  min-width: 126px;
+  min-height: 42px;
+  padding: 10px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+}

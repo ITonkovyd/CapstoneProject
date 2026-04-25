@@ -1,10 +1,4 @@
-export type ProductInfoReview = {
-  author: string;
-  dateLabel: string;
-  dateTime: string;
-  rating: number;
-  text: string;
-};
+import type { ProductInfoReview } from "./types";
 
 export const PRODUCT_GALLERIES: Record<string, string[]> = {
   SU001: [

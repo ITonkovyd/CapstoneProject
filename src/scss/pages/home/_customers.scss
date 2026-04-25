@@ -35,11 +35,8 @@
     align-items: center;
     flex-direction: column;
     padding: 24px 20px;
-
     font-size: 15px;
-    line-height: 1.6;
-
-    box-shadow: 0px 20px 80px 0px #c1c7d4b3;
+    box-shadow: 0 20px 80px 0 #c1c7d4b3;
     gap: 18px;
 
     @include media-tablet {
@@ -58,7 +55,6 @@
       width: 100%;
       max-width: 72px;
       max-height: 72px;
-
       border-radius: 50%;
       overflow: hidden;
 
@@ -76,7 +72,6 @@
     span {
       font-size: 14px;
       font-weight: 700;
-      line-height: 1.4;
       color: $color-accent;
 
       @include media-tablet {
@@ -88,11 +83,10 @@
       }
     }
   }
-  
+
   .home-section__subtitle {
     margin-bottom: 32px;
     font-size: 15px;
-    line-height: 1.5;
 
     @include media-tablet {
       margin-bottom: 44px;

@@ -1,12 +1,10 @@
-import { type Product } from "../helpers/shop";
 import { validateEmail } from "../helpers/validations";
-import {
-  DEFAULT_REVIEWS,
-  SHIPPING_PARAGRAPHS,
-  type ProductInfoReview,
-} from "./constants";
+import type { Product } from "../types";
+import { DEFAULT_REVIEWS, SHIPPING_PARAGRAPHS } from "./constants";
+import type { ProductInfoReview } from "./types";
 import {
   escapeHtml,
+  renderRatingStar,
   renderStaticRatingStars,
   splitDescriptionIntoParagraphs,
 } from "./utils";
@@ -75,11 +73,11 @@ function renderReviewsPanel(
           <div class="product-info__rating-row">
             <span class="product-info__rating-label">Rate Product</span>
             <div class="product-info__rating-stars-input" aria-label="Rate product">
-              <button type="button" aria-label="Rate 1 star">&#9734;</button>
-              <button type="button" aria-label="Rate 2 stars">&#9734;</button>
-              <button type="button" aria-label="Rate 3 stars">&#9734;</button>
-              <button type="button" aria-label="Rate 4 stars">&#9734;</button>
-              <button type="button" aria-label="Rate 5 stars">&#9734;</button>
+              <button type="button" aria-label="Rate 1 star">${renderRatingStar(false)}</button>
+              <button type="button" aria-label="Rate 2 stars">${renderRatingStar(false)}</button>
+              <button type="button" aria-label="Rate 3 stars">${renderRatingStar(false)}</button>
+              <button type="button" aria-label="Rate 4 stars">${renderRatingStar(false)}</button>
+              <button type="button" aria-label="Rate 5 stars">${renderRatingStar(false)}</button>
             </div>
           </div>
 
@@ -119,7 +117,7 @@ function renderReviewsPanel(
             </span>
           </label>
 
-          <button class="button__primary product-info__submit" type="submit">
+          <button class="button--primary product-info__submit" type="submit">
             Submit
           </button>
 
@@ -274,7 +272,7 @@ function setupReviewForm(reviewsPanel: HTMLElement): void {
       form
         .querySelector<
           HTMLInputElement | HTMLTextAreaElement
-        >('[aria-invalid="true"]')
+        >("[aria-invalid='true']")
         ?.focus();
       return;
     }

@@ -1,43 +1,12 @@
 import { getProductDetailsUrl } from "./shop";
-
-export type ProductCardProps = {
-  id: string;
-  name: string;
-  description?: string;
-  price: number;
-  imageUrl: string;
-  category?: string;
-  salesStatus?: boolean;
-  popularity?: number;
-  blocks?: string[];
-};
-
-export type SectionHeaderProps = {
-  title: string;
-  subtitle?: string;
-};
-
-export type ShowcaseCardProps = {
-  title: string;
-  description: string;
-  imageUrl: string;
-  alt: string;
-};
-
-export type ShowcaseSectionProps = SectionHeaderProps & {
-  cards: ShowcaseCardProps[];
-};
-
-export type ProductSectionProps = SectionHeaderProps & {
-  products: ProductCardProps[];
-  ctaLabel: string;
-  buttonAction: "add-to-cart" | "view-product";
-};
-
-export type ProductScrollerSectionProps = ProductSectionProps;
-export type ProductShowcaseScrollerSectionProps = SectionHeaderProps & {
-  products: ProductCardProps[];
-};
+import type {
+  ProductCardProps,
+  ProductSectionProps,
+  ProductShowcaseScrollerSectionProps,
+  SectionHeaderProps,
+  ShowcaseCardProps,
+  ShowcaseSectionProps,
+} from "./home-components.types";
 
 function escapeHtml(value: string): string {
   return value
@@ -107,7 +76,7 @@ export function renderShowcaseSection(props: ShowcaseSectionProps): string {
   `;
 }
 
-function renderProductCard(
+export function renderProductCard(
   product: ProductCardProps,
   ctaLabel: string,
   buttonAction: ProductSectionProps["buttonAction"],
@@ -118,13 +87,13 @@ function renderProductCard(
     buttonAction === "view-product"
       ? `
         <a
-          class="product-card__button button__primary"
+          class="product-card__button button--primary"
           href="${productDetailsUrl}"
         >${escapeHtml(ctaLabel)}</a>
       `
       : `
         <button
-          class="product-card__button button__primary"
+          class="product-card__button button--primary"
           type="button"
           data-product-action="${buttonAction}"
           data-product-id="${product.id}"
