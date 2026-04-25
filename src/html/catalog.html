@@ -8,7 +8,84 @@
   </head>
   <body data-page="catalog">
     <header id="site-header"></header>
-    <main id="page-content" class="page-content"></main>
+
+    <main id="page-content" class="page-content">
+      <section class="catalog">
+        <div class="container">
+          <div class="catalog__toolbar">
+            <div class="catalog__tools" data-catalog-controls>
+              <div class="catalog__filters" data-catalog-filters></div>
+              <div data-catalog-sort></div>
+              <form class="catalog-search" data-catalog-search>
+                <input
+                  class="catalog-search__input"
+                  type="search"
+                  name="search"
+                  placeholder="Search Models"
+                  aria-label="Search models"
+                />
+                <button class="catalog-search__button" type="submit" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    ></path>
+                  </svg>
+                </button>
+              </form>
+            </div>
+            <div class="catalog__actions" data-catalog-actions></div>
+            <p class="catalog__results" data-catalog-results></p>
+          </div>
+
+          <div class="catalog__layout">
+            <section class="catalog__products" aria-live="polite">
+              <div class="home-products__grid catalog__grid" data-catalog-products></div>
+              <p class="catalog__empty" data-catalog-empty hidden>
+                No products match selected filters.
+              </p>
+              <nav class="catalog-pagination" aria-label="Catalog pagination">
+                <button
+                  class="catalog-pagination__button button--secondary"
+                  type="button"
+                  data-pagination-prev
+                >
+                  <svg
+                    class="catalog-pagination__arrow catalog-pagination__arrow--prev"
+                    aria-hidden="true"
+                  >
+                    <use href="#arrow"></use>
+                  </svg>
+                  Prev
+                </button>
+                <div class="catalog-pagination__pages" data-pagination-pages></div>
+                <button
+                  class="catalog-pagination__button button--secondary"
+                  type="button"
+                  data-pagination-next
+                >
+                  Next
+                  <svg
+                    class="catalog-pagination__arrow catalog-pagination__arrow--next"
+                    aria-hidden="true"
+                  >
+                    <use href="#arrow"></use>
+                  </svg>
+                </button>
+              </nav>
+            </section>
+
+            <aside class="catalog-sidebar" aria-label="Top Best Sets">
+              <h2 class="catalog-sidebar__title">Top Best Sets</h2>
+              <div class="catalog-sidebar__list" data-top-best-sets></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
     <footer id="site-footer"></footer>
   </body>
 </html>

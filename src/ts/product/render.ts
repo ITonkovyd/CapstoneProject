@@ -2,15 +2,19 @@ import {
   addProductToCart,
   getAllProducts,
   getProductById,
-  type Product,
   syncCartCounter,
 } from "../helpers/shop";
 import { renderProductSection } from "../helpers/home-components";
+import type { Product } from "../types";
 import { DEFAULT_REVIEWS } from "./constants";
 import { renderProductInfoContent } from "./content";
 import { getProductGallery, setupGallery } from "./gallery";
 import { setupQuantityControls } from "./quantity";
-import { formatProductDescription, formatReviewCountLabel } from "./utils";
+import {
+  formatProductDescription,
+  formatReviewCountLabel,
+  renderRatingStars,
+} from "./utils";
 
 function renderRating(
   ratingStarsTarget: HTMLElement,
@@ -23,33 +27,8 @@ function renderRating(
   }
 
   const safeRating = Math.max(0, Math.min(5, rating));
-  const fullStars = Math.floor(safeRating);
-  const hasHalfStar = !Number.isInteger(safeRating);
 
-  const starElements = ratingStarsTarget.querySelectorAll<HTMLElement>(
-    ".product-details__star",
-  );
-
-  starElements.forEach((star, index) => {
-    star.classList.remove(
-      "product-details__star--full",
-      "product-details__star--half",
-      "product-details__star--empty",
-    );
-
-    if (index < fullStars) {
-      star.classList.add("product-details__star--full");
-      return;
-    }
-
-    if (index === fullStars && hasHalfStar) {
-      star.classList.add("product-details__star--half");
-      return;
-    }
-
-    star.classList.add("product-details__star--empty");
-  });
-
+  ratingStarsTarget.innerHTML = renderRatingStars(safeRating);
   ratingStarsTarget.setAttribute(
     "aria-label",
     `Rating: ${safeRating} out of 5`,

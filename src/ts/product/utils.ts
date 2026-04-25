@@ -42,6 +42,22 @@ export function renderStaticRatingStars(rating: number): string {
   return Array.from({ length: 5 }, (_, index) => {
     const isFilled = index < rating;
 
-    return `<span class="${isFilled ? "is-filled" : ""}" aria-hidden="true">&#9733;</span>`;
+    return renderRatingStar(isFilled);
   }).join("");
+}
+
+export function renderRatingStar(isFilled: boolean): string {
+  return `
+    <svg class="rating-star" aria-hidden="true">
+      <use href="#${isFilled ? "starFilled" : "starEmpty"}"></use>
+    </svg>
+  `;
+}
+
+export function renderRatingStars(rating: number): string {
+  const fullStars = Math.round(Math.max(0, Math.min(5, rating)));
+
+  return Array.from({ length: 5 }, (_, index) =>
+    renderRatingStar(index < fullStars),
+  ).join("");
 }

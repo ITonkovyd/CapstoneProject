@@ -1,5 +1,5 @@
-import { type Product } from "../helpers/shop";
 import { PRODUCT_GALLERIES } from "./constants";
+import type { Product } from "../types";
 import { escapeHtml } from "./utils";
 
 export function getProductGallery(product: Product): string[] {

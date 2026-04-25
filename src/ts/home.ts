@@ -1,22 +1,11 @@
 import productsDataJson from "../assets/data.json?raw";
 import {
   renderProductSection,
-  type ProductCardProps,
   renderProductShowcaseScrollerSection,
 } from "./helpers/home-components";
+import type { ProductCardProps } from "./helpers/home-components.types";
+import type { ProductSectionConfig, ProductsDataResponse } from "./home/types";
 import { mountLayout } from "./shared";
-
-type ProductsDataResponse = {
-  data: ProductCardProps[];
-};
-
-type ProductSectionConfig = {
-  targetId: string;
-  title: string;
-  ctaLabel: string;
-  buttonAction: "add-to-cart" | "view-product";
-  limit: number;
-};
 
 const PRODUCT_SECTION_CONFIGS: ProductSectionConfig[] = [
   {
