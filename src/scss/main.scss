@@ -3,11 +3,13 @@
 @use './abstracts/variables' as *;
 @use './abstracts/mixins' as *;
 @use './components/modal';
+@use './components/offer';
 @use './layouts/header';
 @use './layouts/footer';
 @use './pages/home';
 @use './pages/catalog';
 @use './pages/product-details';
+@use './pages/about';
 
 :root {
   color: $color-text;

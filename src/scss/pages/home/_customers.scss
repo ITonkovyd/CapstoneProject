@@ -2,15 +2,15 @@
 @use "../../abstracts/mixins" as *;
 
 .home-customers {
-  margin: 64px 0;
+  margin: $space-mobile 0;
   text-align: center;
 
   @include media-tablet {
-    margin: 88px 0;
+    margin: $space-tablet 0;
   }
 
   @include media-desktop {
-    margin: 120px 0;
+    margin: $space-desktop 0;
   }
 
   &__list {

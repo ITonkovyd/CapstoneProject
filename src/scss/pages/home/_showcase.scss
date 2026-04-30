@@ -2,14 +2,14 @@
 @use "../../abstracts/mixins" as *;
 
 .home-section {
-  padding: 56px 0 0;
+  padding: $space-mobile 0 0;
 
   @include media-tablet {
-    padding: 88px 0 0;
+    padding: $space-tablet 0 0;
   }
 
   @include media-desktop {
-    padding: 120px 0 0;
+    padding: $space-desktop 0 0;
   }
 }
 

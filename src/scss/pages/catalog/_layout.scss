@@ -2,11 +2,14 @@
 @use "../../abstracts/mixins" as *;
 
 .catalog {
-  padding: 28px 0 64px;
+  padding: $space-mobile 0;
 
   @include media-tablet {
-    padding-top: 36px;
-    padding-bottom: 80px;
+    padding: $space-tablet 0;
+  }
+
+  @include media-desktop {
+    padding: $space-desktop 0;
   }
 }
 

@@ -1,0 +1,51 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.about-arrivals {
+  display: grid;
+  gap: 34px;
+  align-items: center;
+
+  @include media-tablet {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.86fr);
+    gap: 34px;
+  }
+
+  @include media-desktop {
+    gap: 43px;
+  }
+
+  &__title {
+    margin-bottom: 40px;
+  }
+
+  &__text {
+    max-width: 610px;
+    color: $color-text-muted;
+    font-size: 17px;
+
+    & + & {
+      margin-top: 18px;
+    }
+  }
+
+  &__button {
+    min-width: 170px;
+    margin-top: 26px;
+    padding: 18px 22px;
+    text-align: center;
+    font-size: 14px;
+    text-transform: capitalize;
+  }
+
+  &__image {
+    display: none;
+
+    @include media-tablet {
+      display: block;
+      width: 100%;
+      aspect-ratio: 700 / 400;
+      object-fit: cover;
+    }
+  }
+}
