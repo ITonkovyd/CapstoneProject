@@ -249,14 +249,16 @@ function mountCatalog(): void {
     }
 
     if (visibleProducts.length === 0) {
-      const popup = document.getElementById("search-not-found-popup");
+      const popup = document.getElementById(
+        "search-not-found-popup",
+      ) as HTMLDialogElement | null;
       const closeButton = document.getElementById("search-popup-close");
 
       if (popup) {
-        popup.hidden = false;
+        popup.showModal();
 
         const closePopup = (): void => {
-          popup.hidden = true;
+          popup.close();
         };
 
         closeButton?.addEventListener("click", closePopup, { once: true });
@@ -268,17 +270,6 @@ function mountCatalog(): void {
               closePopup();
             }
           },
-          { once: true },
-        );
-
-        document.addEventListener(
-          "keydown",
-          (e) => {
-            if (e.key === "Escape") {
-              closePopup();
-            }
-          },
-          { once: true },
         );
       }
     }
