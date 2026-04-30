@@ -41,7 +41,7 @@ export function mountLayout(): void {
     const loginOpenButton =
       headerTarget.querySelector<HTMLButtonElement>("[data-login-open]");
     const loginModal =
-      headerTarget.querySelector<HTMLElement>("[data-login-modal]");
+      headerTarget.querySelector<HTMLDialogElement>("[data-login-modal]");
     const loginCloseButtons =
       headerTarget.querySelectorAll<HTMLElement>("[data-login-close]");
 
@@ -79,28 +79,27 @@ export function mountLayout(): void {
     }
 
     if (loginOpenButton && loginModal) {
-      const toggleModal = (): void => {
-        const isHidden = loginModal.hidden === true;
-
-        loginModal.hidden = !isHidden;
-        document.body.classList.toggle("modal-open", isHidden);
-        loginOpenButton.setAttribute("aria-expanded", String(isHidden));
+      const openModal = (): void => {
+        loginModal.showModal();
+        document.body.classList.add("modal-open");
+        loginOpenButton.setAttribute("aria-expanded", "true");
       };
 
-      loginOpenButton.addEventListener("click", toggleModal);
+      const closeModal = (): void => {
+        loginModal.close();
+        document.body.classList.remove("modal-open");
+        loginOpenButton.setAttribute("aria-expanded", "false");
+      };
+
+      loginOpenButton.addEventListener("click", openModal);
 
       loginCloseButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          if (!loginModal.hidden) {
-            toggleModal();
-          }
-        });
+        button.addEventListener("click", closeModal);
       });
 
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !loginModal.hidden) {
-          toggleModal();
-        }
+      loginModal.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        closeModal();
       });
     }
   }
@@ -211,11 +210,11 @@ export function mountLayout(): void {
       const isPasswordValid = validatePasswordField();
 
       if (isEmailValid && isPasswordValid) {
-        const loginModalEl = document.querySelector<HTMLElement>("[data-login-modal]");
+        const loginModalEl = document.querySelector<HTMLDialogElement>("[data-login-modal]");
         const loginOpenBtn = document.querySelector<HTMLButtonElement>("[data-login-open]");
 
-        if (loginModalEl && !loginModalEl.hidden) {
-          loginModalEl.hidden = true;
+        if (loginModalEl && loginModalEl.open) {
+          loginModalEl.close();
           document.body.classList.remove("modal-open");
           loginOpenBtn?.setAttribute("aria-expanded", "false");
         }

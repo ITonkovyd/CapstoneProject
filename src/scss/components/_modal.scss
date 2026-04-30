@@ -3,36 +3,41 @@
 
 .modal {
   position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 16px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100vw - 32px, 420px);
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 
   @include media-tablet {
-    padding: 24px;
+    width: min(100vw - 48px, 480px);
   }
 
-  &[hidden] {
-    display: none;
+  &::backdrop {
+    background-color: rgba($color-text, 0.45);
   }
 
   &__backdrop {
-    position: absolute;
-    inset: 0;
-    background-color: rgba($color-text, 0.45);
+    display: none;
   }
 
   &__dialog {
     position: relative;
     z-index: 1;
-    width: min(100%, 420px);
+    width: 100%;
     padding: 60px 70px 40px;
     background-color: $color-white-text;
     box-shadow: 0 18px 45px rgba($color-text, 0.18);
 
     @include media-tablet {
       padding: 32px;
+    }
+
+    @include media-mobile {
+      padding: 40px 20px 24px;
     }
   }
 
@@ -62,11 +67,20 @@
     font-size: 28px;
     font-weight: 700;
     color: $color-text;
+
+    @include media-mobile {
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
   }
 
   &__form {
     display: grid;
     gap: 30px;
+
+    @include media-mobile {
+      gap: 20px;
+    }
   }
 
   &__field {

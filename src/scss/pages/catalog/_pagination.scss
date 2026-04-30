@@ -4,14 +4,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 54px;
+  gap: 8px;
   margin-top: 24px;
+  flex-wrap: wrap;
 }
 
 .catalog-pagination__pages {
   display: flex;
   align-items: center;
-  gap: 34px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .catalog-pagination__page {
