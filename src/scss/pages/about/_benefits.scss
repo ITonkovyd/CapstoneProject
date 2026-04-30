@@ -1,0 +1,44 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.about-benefits {
+  &__list {
+    display: grid;
+    gap: 36px;
+
+    @include media-tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 56px;
+    }
+
+    @include media-desktop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__text {
+    max-width: 220px;
+    color: $color-text-muted;
+    font-size: 17px;
+  }
+}

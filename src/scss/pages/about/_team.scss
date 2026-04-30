@@ -1,0 +1,52 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.about-team {
+  &__heading {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 42px;
+    text-align: center;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -10px;
+      left: 0;
+      height: 2px;
+      background-color: $color-accent;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 36px;
+
+    @include media-tablet {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+  }
+
+  &__member {
+    text-align: center;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1.18 / 1;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin-top: 27px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  &__role {
+    margin-top: 27px;
+    font-size: 17px;
+  }
+}

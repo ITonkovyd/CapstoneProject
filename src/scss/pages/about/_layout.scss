@@ -1,0 +1,58 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+body[data-page="about"] #site-footer {
+  margin-top: $space-mobile;
+
+  @include media-tablet {
+    margin-top: $space-tablet;
+  }
+
+  @include media-desktop {
+    margin-top: $space-desktop;
+  }
+}
+
+.about-hero + section,
+.about-benefits + section,
+.about-arrivals + section,
+.about-team + section {
+  margin-top: $space-mobile;
+
+  @include media-tablet {
+    margin-top: $space-tablet;
+  }
+
+  @include media-desktop {
+    margin-top: $space-desktop;
+  }
+}
+
+.about-section-title {
+  font-size: 30px;
+  font-weight: 700;
+
+  @include media-tablet {
+    font-size: 38px;
+  }
+
+  @include media-desktop {
+    font-size: 40px;
+  }
+}
+
+.about-offer {
+  margin-bottom: $space-mobile;
+
+  @include media-tablet {
+    margin-bottom: $space-tablet;
+  }
+
+  @include media-desktop {
+    margin-bottom: $space-desktop;
+  }
+
+  .offer__wrapper {
+    margin-top: 0;
+  }
+}
