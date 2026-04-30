@@ -35,8 +35,6 @@ export type ProductSectionProps = SectionHeaderProps & {
   buttonAction: "add-to-cart" | "view-product";
 };
 
-export type ProductScrollerSectionProps = ProductSectionProps;
-
 export type ProductShowcaseScrollerSectionProps = SectionHeaderProps & {
   products: ProductCardProps[];
 };
