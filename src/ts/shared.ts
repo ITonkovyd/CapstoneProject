@@ -213,7 +213,7 @@ export function mountLayout(): void {
         const loginModalEl = document.querySelector<HTMLDialogElement>("[data-login-modal]");
         const loginOpenBtn = document.querySelector<HTMLButtonElement>("[data-login-open]");
 
-        if (loginModalEl && loginModalEl.open) {
+        if (loginModalEl?.open) {
           loginModalEl.close();
           document.body.classList.remove("modal-open");
           loginOpenBtn?.setAttribute("aria-expanded", "false");
