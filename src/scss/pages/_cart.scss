@@ -73,25 +73,11 @@
   }
 
   &__button {
-    display: inline-flex;
     min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    background-color: $color-accent;
-    color: $color-white-text;
     padding: 0 24px;
     font-size: 12px;
-    font-weight: 700;
     line-height: 1.2;
-    text-align: center;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: filter 0.2s ease;
-
-    &:hover {
-      filter: brightness(1.08);
-    }
   }
 }
 
@@ -226,18 +212,9 @@
     min-width: 200px;
     min-height: 42px;
     margin-top: 20px;
-    border: 0;
-    background-color: $color-accent;
-    color: $color-white-text;
+    padding: 0 24px;
     font-size: 15px;
-    font-weight: 700;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: filter 0.2s ease;
-
-    &:hover {
-      filter: brightness(1.08);
-    }
   }
 }
 

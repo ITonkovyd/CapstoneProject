@@ -48,8 +48,8 @@
   display: grid;
   width: 100%;
   min-width: 180px;
-  border: 2px solid #e9e9ed;
-  background-color: #fff;
+  border: 2px solid $color-border-light;
+  background-color: $color-white-text;
   box-shadow: 0 14px 28px rgb(0 0 0 / 10%);
   opacity: 0;
   visibility: hidden;
@@ -69,7 +69,7 @@
 
 .catalog-dropdown__option {
   border: 0;
-  background-color: #fff;
+  background-color: $color-white-text;
   padding: 11px 14px;
   color: $color-separator;
   font: inherit;
@@ -107,12 +107,12 @@
 .catalog-filter__radio-mark {
   width: 22px;
   height: 22px;
-  border: 6px solid #e7e7ec;
+  border: 6px solid $color-control-border;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: $color-white-text;
 }
 
 .catalog-filter__radio input:checked + .catalog-filter__radio-mark {
-  border-color: #e7e7ec;
+  border-color: $color-control-border;
   background-color: $color-text;
 }

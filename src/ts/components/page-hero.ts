@@ -1,22 +1,11 @@
+import { escapeAttribute, escapeHtml } from "../helpers/format";
+
 type PageHeroOptions = {
   title: string;
   text: string;
   imageUrl: string;
   titleId?: string;
 };
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function escapeAttribute(value: string): string {
-  return escapeHtml(value).replace(/`/g, "&#096;");
-}
 
 export function renderPageHero({
   title,

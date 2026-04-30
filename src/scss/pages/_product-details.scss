@@ -61,7 +61,7 @@
 .product-details__thumbnail {
   padding: 0;
   border: 1px solid #e4e4ea;
-  background-color: #fff;
+  background-color: $color-white-text;
   cursor: pointer;
   transition:
     border-color 0.25s ease,
@@ -233,8 +233,8 @@
   width: 100%;
   min-height: 50px;
   padding: 0 16px;
-  border: 2px solid #e9e9ed;
-  background-color: #fff;
+  border: 2px solid $color-border-light;
+  background-color: $color-white-text;
   color: $color-separator;
   font: inherit;
   appearance: none;
@@ -262,7 +262,7 @@
   justify-content: center;
   min-height: 54px;
   border: 2px solid $color-accent;
-  background-color: #fff;
+  background-color: $color-white-text;
   color: $color-text-muted;
   padding: 12px 22px;
 }
@@ -668,7 +668,7 @@
 .product-info__input {
   width: 100%;
   border: 2px solid $color-accent;
-  background-color: #fff;
+  background-color: $color-white-text;
   color: $color-separator;
   font: inherit;
   padding: 12px 15px;
@@ -683,7 +683,7 @@
   }
 
   &[aria-invalid="true"] {
-    border-color: #d93025;
+    border-color: $color-danger;
   }
 }
 
@@ -712,7 +712,7 @@
   display: block;
   min-height: 16px;
   margin-top: 6px;
-  color: #d93025;
+  color: $color-danger;
   font-size: 12px;
 }
 
@@ -767,11 +767,11 @@
 }
 
 .product-info__form-message.is-error {
-  color: #d93025;
+  color: $color-danger;
 }
 
 .product-info__form-message.is-success {
-  color: #1f7a4d;
+  color: $color-success;
 }
 
 .sr-only {

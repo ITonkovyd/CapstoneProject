@@ -7,7 +7,7 @@
   flex-direction: column;
   max-width: $breakpoint-wide;
   margin: -44px auto 0;
-  background-color: #fff;
+  background-color: $color-white-text;
   box-shadow: 0 20px 80px 0 #c1c7d4b3;
 
   @include media-tablet {

@@ -5,6 +5,7 @@ import {
   saveCartItems,
   syncCartCounter,
 } from "./helpers/shop";
+import { escapeHtml, formatCurrency } from "./helpers/format";
 import type { CartItem, Product } from "./types";
 
 mountLayout();
@@ -22,23 +23,6 @@ type CartRow = {
   product: Product;
   unitPrice: number;
 };
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
 
 function getProductDiscount(product: Product): number {
   if (typeof product.discountPercentage === "number") {
@@ -180,7 +164,7 @@ function renderSummary(rows: CartRow[]): string {
         <span>Total</span>
         <strong>${formatCurrency(total)}</strong>
       </div>
-      <button class="cart-summary__checkout" type="button" data-cart-action="checkout">Checkout</button>
+      <button class="cart-summary__checkout button--primary" type="button" data-cart-action="checkout">Checkout</button>
     </aside>
   `;
 }
@@ -195,7 +179,7 @@ function renderCartContent(message = ""): string {
       <section class="cart-page cart-page--empty">
         <div class="container">
           <p class="cart-page__message">${escapeHtml(message || EMPTY_CART_MESSAGE)}</p>
-          <a class="cart-page__button" href="/html/catalog.html">Continue Shopping</a>
+          <a class="cart-page__button button--primary" href="/html/catalog.html">Continue Shopping</a>
         </div>
       </section>
     `;
@@ -224,8 +208,8 @@ function renderCartContent(message = ""): string {
         </div>
         <div class="cart-page__footer">
           <div class="cart-page__actions">
-            <a class="cart-page__button" href="/html/catalog.html">Continue Shopping</a>
-            <button class="cart-page__button" type="button" data-cart-action="clear">Clear Shopping Cart</button>
+            <a class="cart-page__button button--primary" href="/html/catalog.html">Continue Shopping</a>
+            <button class="cart-page__button button--primary" type="button" data-cart-action="clear">Clear Shopping Cart</button>
           </div>
           ${renderSummary(rows)}
         </div>

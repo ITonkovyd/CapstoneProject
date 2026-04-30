@@ -11,6 +11,7 @@ import { renderProductInfoContent } from "./content";
 import { getProductGallery, setupGallery } from "./gallery";
 import { setupQuantityControls } from "./quantity";
 import {
+  formatCurrency,
   formatProductDescription,
   formatReviewCountLabel,
   renderRatingStars,
@@ -96,11 +97,7 @@ function populateProductDetails(
   titleTarget.textContent = product.name;
   renderRating(ratingStarsTarget, ratingTextTarget, product.rating);
   reviewsTarget.textContent = formatReviewCountLabel(DEFAULT_REVIEWS.length);
-  priceTarget.textContent = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(product.price);
+  priceTarget.textContent = formatCurrency(product.price);
   descriptionTarget.innerHTML = formatProductDescription(product.description);
 
   setSelectValue(sizeSelect, product.size);

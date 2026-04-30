@@ -1,11 +1,6 @@
-export function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+import { escapeHtml } from "../helpers/format";
+
+export { escapeHtml, formatCurrency } from "../helpers/format";
 
 export function splitDescriptionIntoParagraphs(description?: string): string[] {
   if (!description) {

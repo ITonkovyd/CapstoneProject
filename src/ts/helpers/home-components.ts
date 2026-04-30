@@ -1,3 +1,4 @@
+import { escapeHtml, formatCurrency } from "./format";
 import { getProductDetailsUrl } from "./shop";
 import type {
   ProductCardProps,
@@ -7,15 +8,6 @@ import type {
   ShowcaseCardProps,
   ShowcaseSectionProps,
 } from "./home-components.types";
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function renderSectionHeader(props: SectionHeaderProps): string {
   return `
@@ -28,14 +20,6 @@ function renderSectionHeader(props: SectionHeaderProps): string {
       }
     </div>
   `;
-}
-
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(price);
 }
 
 function truncateText(value: string, maxLength: number): string {
@@ -117,7 +101,7 @@ export function renderProductCard(
       </div>
       <div class="product-card__content">
         <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
-        <p class="product-card__price">${formatPrice(product.price)}</p>
+        <p class="product-card__price">${formatCurrency(product.price)}</p>
         ${productActionMarkup}
       </div>
     </article>

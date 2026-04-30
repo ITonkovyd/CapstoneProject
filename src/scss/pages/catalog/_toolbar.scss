@@ -34,8 +34,8 @@
 .catalog-search {
   display: flex;
   height: 50px;
-  border: 2px solid #e9e9ed;
-  background-color: #fff;
+  border: 2px solid $color-border-light;
+  background-color: $color-white-text;
 }
 
 .catalog-search__input {

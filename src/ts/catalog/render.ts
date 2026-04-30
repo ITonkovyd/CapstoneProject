@@ -1,6 +1,6 @@
 import { renderProductCard } from "../helpers/home-components";
 import { getProductDetailsUrl } from "../helpers/shop";
-import { escapeHtml, renderRatingStars } from "../product/utils";
+import { escapeHtml, formatCurrency, renderRatingStars } from "../product/utils";
 import type { Product } from "../types";
 import {
   ALL_OPTION_VALUE,
@@ -196,7 +196,7 @@ export function renderTopBestSets(products: Product[]): string {
             <p class="catalog-set__rating" aria-label="Rating ${product.rating ?? 0} out of 5">
               ${renderRatingStars(product.rating ?? 0)}
             </p>
-            <p class="catalog-set__price">$${product.price}</p>
+            <p class="catalog-set__price">${formatCurrency(product.price)}</p>
           </div>
         </a>
       `,
