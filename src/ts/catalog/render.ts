@@ -34,6 +34,10 @@ function renderDropdown<T extends string>(
     return selectedValue === optionValue;
   };
 
+  const emptyOptionClass = getIsSelected(ALL_OPTION_VALUE)
+    ? " is-selected"
+    : "";
+
   return `
     <div class="catalog-dropdown" data-dropdown="${escapeHtml(name)}">
       <span class="catalog-dropdown__label">${escapeHtml(label)}</span>
@@ -53,7 +57,7 @@ function renderDropdown<T extends string>(
           includeEmptyOption
             ? `
               <button
-                class="catalog-dropdown__option${getIsSelected(ALL_OPTION_VALUE) ? " is-selected" : ""}"
+                class="catalog-dropdown__option${emptyOptionClass}"
                 type="button"
                 ${dataAttribute}="${escapeHtml(name)}"
                 data-dropdown-value="${ALL_OPTION_VALUE}"
