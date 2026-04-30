@@ -13,6 +13,9 @@ export type Product = {
   color?: string;
   size?: string;
   salesStatus?: boolean;
+  discount?: number | { percentage?: number; amount?: number };
+  discountPercent?: number;
+  discountPercentage?: number;
   rating?: number;
   popularity?: number;
   blocks?: string[];

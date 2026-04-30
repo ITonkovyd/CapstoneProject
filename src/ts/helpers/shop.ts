@@ -39,7 +39,22 @@ export function saveCartItems(cartItems: CartItem[]): void {
 
 export function addProductToCart(productId: string): CartItem[] {
   const cartItems = getCartItems();
-  const existingCartItem = cartItems.find((item) => item.id === productId);
+  const product = getProductById(productId);
+  const existingCartItem = cartItems.find((item) => {
+    if (item.id === productId) {
+      return true;
+    }
+
+    const itemProduct = getProductById(item.id);
+
+    return Boolean(
+      product &&
+        itemProduct &&
+        itemProduct.name === product.name &&
+        itemProduct.size === product.size &&
+        itemProduct.color === product.color,
+    );
+  });
 
   if (existingCartItem) {
     existingCartItem.quantity += 1;
