@@ -1,0 +1,18 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.about-offer {
+  margin-bottom: $space-mobile;
+
+  @include media-tablet {
+    margin-bottom: $space-tablet;
+  }
+
+  @include media-desktop {
+    margin-bottom: $space-desktop;
+  }
+
+  .offer__wrapper {
+    margin-top: 0;
+  }
+}

@@ -9,7 +9,10 @@ import {
   getProductDetailsUrl,
   syncCartCounter,
 } from "./helpers/shop";
-import { validateEmail } from "./helpers/validations";
+import {
+  validateEmailField as validateEmailInput,
+  validateRequiredField,
+} from "./components/form-validation";
 
 export function mountLayout(): void {
   document.documentElement.lang = "en";
@@ -146,41 +149,21 @@ export function mountLayout(): void {
     const passwordError =
       modalForm.querySelector<HTMLElement>("#password-error");
 
-    const setFieldError = (
-      input: HTMLInputElement,
-      errorElement: HTMLElement | null,
-      message: string,
-    ): void => {
-      input.setAttribute("aria-invalid", String(Boolean(message)));
-
-      if (errorElement) {
-        errorElement.textContent = message;
-      }
-    };
-
     const validateEmailField = (): boolean => {
       if (!emailInput) {
         return true;
       }
 
-      const emailValue = emailInput.value.trim();
-
-      if (!emailValue) {
-        setFieldError(emailInput, emailError, "Email is required.");
-        return false;
-      }
-
-      if (!validateEmail(emailValue)) {
-        setFieldError(
-          emailInput,
-          emailError,
-          "Please enter a valid email address.",
-        );
-        return false;
-      }
-
-      setFieldError(emailInput, emailError, "");
-      return true;
+      return validateEmailInput(
+        emailInput,
+        {
+          required: "Email is required.",
+          invalid: "Please enter a valid email address.",
+        },
+        {
+          errorElement: emailError,
+        },
+      );
     };
 
     const validatePasswordField = (): boolean => {
@@ -188,13 +171,9 @@ export function mountLayout(): void {
         return true;
       }
 
-      if (!passwordInput.value.trim()) {
-        setFieldError(passwordInput, passwordError, "Password is required.");
-        return false;
-      }
-
-      setFieldError(passwordInput, passwordError, "");
-      return true;
+      return validateRequiredField(passwordInput, "Password is required.", {
+        errorElement: passwordError,
+      });
     };
 
     emailInput?.addEventListener("blur", validateEmailField);

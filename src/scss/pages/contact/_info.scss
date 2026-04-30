@@ -1,0 +1,57 @@
+@use "../../abstracts/mixins" as *;
+
+.contact-info {
+  &__list {
+    display: grid;
+    gap: 32px;
+
+    @include media-tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px 56px;
+    }
+
+    @include media-desktop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+}
+
+.contact-card {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+
+    @include media-tablet {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 700;
+
+    @include media-tablet {
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+  }
+
+  &__text,
+  a {
+    font-style: normal;
+    font-size: 14px;
+
+    @include media-tablet {
+      font-size: 17px;
+    }
+  }
+}
