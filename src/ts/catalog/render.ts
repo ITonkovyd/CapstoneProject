@@ -30,6 +30,10 @@ function renderDropdown<T extends string>(
       ? "Choose option"
       : getOptionLabel(options, selectedValue);
 
+  const getIsSelected = (optionValue: string): boolean => {
+    return selectedValue === optionValue;
+  };
+
   return `
     <div class="catalog-dropdown" data-dropdown="${escapeHtml(name)}">
       <span class="catalog-dropdown__label">${escapeHtml(label)}</span>
@@ -49,9 +53,7 @@ function renderDropdown<T extends string>(
           includeEmptyOption
             ? `
               <button
-                class="catalog-dropdown__option${
-                  selectedValue === ALL_OPTION_VALUE ? " is-selected" : ""
-                }"
+                class="catalog-dropdown__option${getIsSelected(ALL_OPTION_VALUE) ? " is-selected" : ""}"
                 type="button"
                 ${dataAttribute}="${escapeHtml(name)}"
                 data-dropdown-value="${ALL_OPTION_VALUE}"
@@ -66,7 +68,7 @@ function renderDropdown<T extends string>(
             (option) => `
               <button
                 class="catalog-dropdown__option${
-                  selectedValue === option.value ? " is-selected" : ""
+                  getIsSelected(option.value) ? " is-selected" : ""
                 }"
                 type="button"
                 ${dataAttribute}="${escapeHtml(name)}"
@@ -157,14 +159,16 @@ export function renderPagination(
 ): string {
   const pageCount = Math.max(1, Math.ceil(totalProducts / PRODUCTS_PER_PAGE));
 
+  const isActivePage = (page: number): boolean => page === currentPage;
+
   return Array.from({ length: pageCount }, (_, index) => index + 1)
     .map(
       (page) => `
         <button
-          class="catalog-pagination__page${page === currentPage ? " is-active" : ""}"
+          class="catalog-pagination__page${isActivePage(page) ? " is-active" : ""}"
           type="button"
           data-pagination-page="${page}"
-          aria-current="${page === currentPage ? "page" : "false"}"
+          aria-current="${isActivePage(page) ? "page" : "false"}"
         >
           ${page}
         </button>
