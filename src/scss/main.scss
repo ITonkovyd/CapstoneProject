@@ -4,12 +4,14 @@
 @use './abstracts/mixins' as *;
 @use './components/modal';
 @use './components/offer';
+@use './components/page-hero';
 @use './layouts/header';
 @use './layouts/footer';
 @use './pages/home';
 @use './pages/catalog';
 @use './pages/product-details';
 @use './pages/about';
+@use './pages/contact';
 
 :root {
   color: $color-text;

@@ -1,13 +1,13 @@
-@use "../../abstracts/variables" as *;
-@use "../../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
 
-.about-hero {
+.page-hero {
   position: relative;
   display: grid;
   height: 280px;
   max-height: 554px;
   overflow: hidden;
-  background-image: url("/images/about/banner-image.jpg");
+  background-image: var(--page-hero-image);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

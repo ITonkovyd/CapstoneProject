@@ -1,0 +1,27 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+body[data-page="contact"] #site-footer {
+  margin-top: $space-mobile;
+
+  @include media-tablet {
+    margin-top: $space-tablet;
+  }
+
+  @include media-desktop {
+    margin-top: $space-desktop;
+  }
+}
+
+.page-hero + .contact-info,
+.contact-info + .contact-feedback {
+  margin-top: $space-mobile;
+
+  @include media-tablet {
+    margin-top: $space-tablet;
+  }
+
+  @include media-desktop {
+    margin-top: $space-desktop;
+  }
+}

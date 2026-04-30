@@ -1,0 +1,14 @@
+@use "../../abstracts/mixins" as *;
+
+.about-section-title {
+  font-size: 30px;
+  font-weight: 700;
+
+  @include media-tablet {
+    font-size: 38px;
+  }
+
+  @include media-desktop {
+    font-size: 40px;
+  }
+}
