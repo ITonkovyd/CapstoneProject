@@ -85,7 +85,7 @@ export function renderProductCard(
       `;
 
   return `
-    <article class="product-card" data-product-id="${product.id}">
+    <article class="product-card" data-product-id="${product.id}" data-product-link tabindex="0" role="link" aria-label="View details for ${escapeHtml(product.name)}">
       ${
         product.salesStatus
           ? "<span class='product-card__badge'>Sale</span>"
@@ -159,8 +159,32 @@ export function renderProductShowcaseScrollerSection(
     <div class="home-section home-section--showcase" aria-label="${escapeHtml(props.title)}">
       <div class="container">
         ${renderSectionHeader(props)}
-        <div class="home-showcase__scroller" tabindex="0">
-          ${props.products.map(renderProductShowcaseCard).join("")}
+        <div class="home-showcase__slider" data-showcase-slider>
+          <div class="home-showcase__scroller" data-showcase-scroller tabindex="0">
+            ${props.products.map(renderProductShowcaseCard).join("")}
+          </div>
+          <nav class="home-showcase__nav" aria-label="Slider navigation">
+            <button
+              class="home-showcase__nav-button"
+              type="button"
+              data-showcase-prev
+              aria-label="Previous slide"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button
+              class="home-showcase__nav-button"
+              type="button"
+              data-showcase-next
+              aria-label="Next slide"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </nav>
         </div>
       </div>
     </div>

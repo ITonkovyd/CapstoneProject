@@ -206,11 +206,21 @@ export function mountLayout(): void {
     });
 
     modalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
       const isEmailValid = validateEmailField();
       const isPasswordValid = validatePasswordField();
 
-      if (!isEmailValid || !isPasswordValid) {
-        event.preventDefault();
+      if (isEmailValid && isPasswordValid) {
+        const loginModalEl = document.querySelector<HTMLElement>("[data-login-modal]");
+        const loginOpenBtn = document.querySelector<HTMLButtonElement>("[data-login-open]");
+
+        if (loginModalEl && !loginModalEl.hidden) {
+          loginModalEl.hidden = true;
+          document.body.classList.remove("modal-open");
+          loginOpenBtn?.setAttribute("aria-expanded", "false");
+        }
+
+        modalForm.reset();
       }
     });
   }

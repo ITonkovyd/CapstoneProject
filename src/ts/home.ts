@@ -120,5 +120,48 @@ function mountHomeSections(): void {
   });
 }
 
+function mountShowcaseSlider(): void {
+  const slider = document.querySelector<HTMLElement>("[data-showcase-slider]");
+  const scroller = slider?.querySelector<HTMLElement>("[data-showcase-scroller]");
+  const prevButton = slider?.querySelector<HTMLButtonElement>("[data-showcase-prev]");
+  const nextButton = slider?.querySelector<HTMLButtonElement>("[data-showcase-next]");
+
+  if (!scroller || !prevButton || !nextButton) {
+    return;
+  }
+
+  const getScrollStep = (): number => {
+    const firstCard = scroller.querySelector<HTMLElement>(".showcase-card");
+
+    if (!firstCard) {
+      return scroller.clientWidth;
+    }
+
+    const style = window.getComputedStyle(scroller);
+    const gap = parseFloat(style.columnGap) || 0;
+
+    return firstCard.offsetWidth + gap;
+  };
+
+  const updateButtons = (): void => {
+    prevButton.disabled = scroller.scrollLeft <= 0;
+    nextButton.disabled =
+      scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;
+  };
+
+  prevButton.addEventListener("click", () => {
+    scroller.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+  });
+
+  nextButton.addEventListener("click", () => {
+    scroller.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+  });
+
+  scroller.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons, { passive: true });
+  updateButtons();
+}
+
 mountLayout();
 mountHomeSections();
+mountShowcaseSlider();

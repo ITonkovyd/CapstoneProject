@@ -1,4 +1,4 @@
-import { getAllProducts } from "./helpers/shop";
+import { getAllProducts, getProductDetailsUrl } from "./helpers/shop";
 import { mountProductSprite } from "./product/sprite";
 import { mountLayout } from "./shared";
 import { DEFAULT_FILTERS, PRODUCTS_PER_PAGE } from "./catalog/config";
@@ -240,6 +240,48 @@ function mountCatalog(): void {
 
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    const visibleProducts = getVisibleProducts(products, state);
+
+    if (visibleProducts.length === 1 && visibleProducts[0]) {
+      window.location.href = getProductDetailsUrl(visibleProducts[0].id);
+      return;
+    }
+
+    if (visibleProducts.length === 0) {
+      const popup = document.getElementById("search-not-found-popup");
+      const closeButton = document.getElementById("search-popup-close");
+
+      if (popup) {
+        popup.hidden = false;
+
+        const closePopup = (): void => {
+          popup.hidden = true;
+        };
+
+        closeButton?.addEventListener("click", closePopup, { once: true });
+
+        popup.addEventListener(
+          "click",
+          (e) => {
+            if (e.target === popup) {
+              closePopup();
+            }
+          },
+          { once: true },
+        );
+
+        document.addEventListener(
+          "keydown",
+          (e) => {
+            if (e.key === "Escape") {
+              closePopup();
+            }
+          },
+          { once: true },
+        );
+      }
+    }
   });
 
   searchInput.addEventListener("input", () => {
